@@ -1,0 +1,12 @@
+AWS Link: http://16.192.212.108/
+Personal domain: https://dl.wowscape.org/
+
+This is an app I made some time ago that uses yt-dlp to download YouTube videos and playlists. The AWS Link is the same as app as the one I have on my personal domain. The reason I am submitting both is that YouTube seems to be blocking/filtering the public IP of my AWS instance, so video downloads fail.
+
+I containerized the application and published a multi-platform Docker image supporting both AMD64 and ARM64 to Docker Hub.
+
+https://hub.docker.com/r/sargoth/yt_downloader
+
+I initially deployed the application to an AWS EC2 instance running Ubuntu 24.04 LTS on ARM64. I installed Docker Engine, pulled the image from Docker Hub, configured the necessary security group rules, and exposed the application publicly. However, it seems that YouTube is blocking/filtering the public IP of my AWS instance, so video downloads fail. I also deployed the same Docker image to Render as an alternative cloud provider.
+
+The self-hosted deployment running on my Mac Mini is using OrbStack. The application is publicly accessible over HTTPS through a Cloudflare Tunnel.
